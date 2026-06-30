@@ -11,6 +11,45 @@ function shortenLabel(label: string): string {
   return start.replace(/\s\d{4}\b/, '');
 }
 
+function nextDayLabel(label: string): string {
+  const match =
+    label.match(/to\s+6\s*am\s+(\d{1,2}\s+[A-Za-z]{3})/i) ??
+    label.match(/(\d{1,2}\s+[A-Za-z]{3})$/i);
+  return match?.[1] ?? '';
+}
+
+function normalizePeriods(periods: ForecastPeriod[]): Array<{ key: string; label: string; forecast: string }> {
+  if (periods.length !== 3) {
+    return periods.map((period, index) => ({
+      key: `${period.label}-${index}`,
+      label: index === 0 ? 'Now' : shortenLabel(period.label),
+      forecast: period.forecast,
+    }));
+  }
+
+  const current = periods[0];
+  const morning = periods.find((period) => /6\s*am/i.test(period.label)) ?? periods[2];
+  const evening = periods.find((period) => /6\s*pm/i.test(period.label)) ?? periods[1];
+
+  return [
+    {
+      key: `${current.label}-0`,
+      label: 'Now',
+      forecast: current.forecast,
+    },
+    {
+      key: `${morning.label}-1`,
+      label: '6am',
+      forecast: morning.forecast,
+    },
+    {
+      key: `${evening.label}-2`,
+      label: `6pm ${nextDayLabel(evening.label)}`.trim(),
+      forecast: evening.forecast,
+    },
+  ];
+}
+
 export function HourlyStrip({ periods = [] }: HourlyStripProps) {
   if (periods.length === 0) {
     return (
@@ -25,11 +64,7 @@ export function HourlyStrip({ periods = [] }: HourlyStripProps) {
     );
   }
 
-  const slots = periods.map((period, index) => ({
-    key: `${period.label}-${index}`,
-    label: index === 0 ? 'Now' : shortenLabel(period.label),
-    forecast: period.forecast,
-  }));
+  const slots = normalizePeriods(periods);
 
   return (
     <section className="rounded-2xl border border-white/15 bg-white/[0.08] backdrop-blur-xl">

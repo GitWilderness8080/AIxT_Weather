@@ -1,12 +1,13 @@
 import { useStore, useSelectedLocation } from '../state/store';
 import { LocationIcon, RefreshIcon } from './icons';
+import { MapCard } from './MapCard';
 import { HourlyStrip } from './HourlyStrip';
 import { TenDayForecast } from './TenDayForecast';
 import { TileGrid } from './Tiles';
-import { formatTemperature, formatTime } from './format';
+import { formatTemperature, formatUpdatedAt } from './format';
 
 export function Hero() {
-  const { locations, refresh, refreshingId } = useStore();
+  const { locations, refresh, refreshingId, select } = useStore();
   const selected = useSelectedLocation();
 
   if (!selected) {
@@ -28,7 +29,7 @@ export function Hero() {
   const area =
     selected.weather?.area || `${selected.latitude.toFixed(3)}, ${selected.longitude.toFixed(3)}`;
   const condition = selected.weather?.condition || 'Conditions unavailable';
-  const observed = formatTime(selected.weather?.observed_at);
+  const observed = formatUpdatedAt(selected.weather?.observed_at);
   const validPeriod = selected.weather?.valid_period_text;
   const source = selected.weather?.source;
   const isRefreshing = refreshingId === selected.id;
@@ -60,6 +61,12 @@ export function Hero() {
         {validPeriod && (
           <p className="px-2 pb-1 text-center text-xs text-white/65">{validPeriod}</p>
         )}
+
+        <MapCard
+          locations={locations}
+          selectedId={selected.id}
+          onSelectLocation={select}
+        />
 
         <HourlyStrip periods={selected.weather?.forecast_periods} />
         <TenDayForecast weather={selected.weather} />

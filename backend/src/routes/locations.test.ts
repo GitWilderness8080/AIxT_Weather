@@ -65,11 +65,35 @@ describe('locations API', () => {
         condition: 'Cloudy',
         area: 'Bishan',
         temperature_c: 29,
+        forecast_low_c: 25,
+        forecast_high_c: 32,
       },
     });
+    expect(response.body.weather.forecast_periods).toEqual([{ label: 'Now', forecast: 'Cloudy' }]);
+    expect(response.body.weather.daily_forecast).toEqual([
+      {
+        date: '2026-05-04',
+        forecast: 'Cloudy',
+        temperature_low_c: 25,
+        temperature_high_c: 32,
+      },
+    ]);
 
     const listResponse = await request(app).get('/api/locations').expect(200);
     expect(listResponse.body.locations).toHaveLength(1);
     expect(listResponse.body.locations[0].weather.condition).toBe('Cloudy');
+  });
+
+  it('deletes a saved location', async () => {
+    await request(app)
+      .post('/api/locations')
+      .send({ latitude: 1.32, longitude: 103.81 })
+      .expect(201);
+
+    await request(app).delete('/api/locations/2').expect(204);
+
+    const listResponse = await request(app).get('/api/locations').expect(200);
+    expect(listResponse.body.locations).toHaveLength(1);
+    expect(listResponse.body.locations[0].id).toBe(1);
   });
 });
