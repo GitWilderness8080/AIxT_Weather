@@ -288,18 +288,18 @@ export function MapCard({ locations, selectedId, onSelectLocation }: MapCardProp
 
   return (
     <>
-      <section className="overflow-hidden rounded-2xl border border-white/15 bg-white/[0.08] backdrop-blur-xl">
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
+      <section className="theme-shell theme-card-pad overflow-hidden rounded-2xl">
+        <div className="flex items-center justify-between gap-3 border-b theme-border px-4 py-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
+            <p className="theme-display text-[11px] font-semibold uppercase tracking-[0.14em] theme-text-muted">
               Map
             </p>
-            <p className="mt-0.5 text-sm text-white/80">Saved locations</p>
+            <p className="mt-0.5 text-sm theme-text-secondary">Saved locations</p>
           </div>
           <button
             type="button"
             onClick={openDrawer}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/10 text-white/80 hover:bg-white/20 hover:text-white"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/10 text-[var(--theme-text-secondary)] hover:bg-white/20 hover:text-[var(--theme-text-primary)]"
             aria-label="Expand map"
           >
             <ExpandIcon className="h-4 w-4" />
@@ -308,7 +308,7 @@ export function MapCard({ locations, selectedId, onSelectLocation }: MapCardProp
 
         <div className="relative h-[18rem] sm:h-[20rem]">
           {locations.length === 0 ? (
-            <div className="flex h-full items-center justify-center px-6 text-center text-sm text-white/65">
+            <div className="flex h-full items-center justify-center px-6 text-center text-sm theme-text-muted">
               Add a location to see it on the map.
             </div>
           ) : (
@@ -346,7 +346,7 @@ export function MapCard({ locations, selectedId, onSelectLocation }: MapCardProp
                 <span>Done</span>
               </button>
               <div className="text-center">
-                <p className="flex items-center justify-center gap-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">
+                <p className="theme-display flex items-center justify-center gap-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">
                   <LayersIcon className="h-3.5 w-3.5" />
                   <span>Singapore-wide view</span>
                 </p>

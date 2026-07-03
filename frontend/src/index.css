@@ -2,6 +2,254 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --theme-page-bg: linear-gradient(170deg, #6f8aa8 0%, #5a7591 35%, #4a627c 65%, #3c5066 100%);
+  --theme-page-fade-top: radial-gradient(120% 80% at 70% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 55%);
+  --theme-page-fade-bottom: radial-gradient(90% 70% at 10% 100%, rgba(80, 110, 150, 0.55) 0%, transparent 60%);
+  --theme-font-body: "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-font-display: "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-sidebar-bg: rgba(0, 0, 0, 0.2);
+  --theme-surface: rgba(255, 255, 255, 0.08);
+  --theme-surface-strong: rgba(255, 255, 255, 0.12);
+  --theme-surface-hover: rgba(255, 255, 255, 0.14);
+  --theme-border-subtle: rgba(255, 255, 255, 0.1);
+  --theme-border-strong: rgba(255, 255, 255, 0.2);
+  --theme-text-primary: rgba(255, 255, 255, 0.96);
+  --theme-text-secondary: rgba(255, 255, 255, 0.78);
+  --theme-text-muted: rgba(255, 255, 255, 0.6);
+  --theme-text-faint: rgba(255, 255, 255, 0.44);
+  --theme-card-radius: 1rem;
+  --theme-card-padding-x: 1rem;
+  --theme-card-padding-y: 1rem;
+  --theme-card-gap: 0.75rem;
+  --theme-layout-gap: 0.75rem;
+  --theme-main-padding: 1.5rem;
+  --theme-button-primary-bg: rgba(255, 255, 255, 0.9);
+  --theme-button-primary-hover: rgba(255, 255, 255, 1);
+  --theme-button-primary-text: #0f172a;
+  --theme-button-secondary-bg: rgba(255, 255, 255, 0.08);
+  --theme-button-secondary-hover: rgba(255, 255, 255, 0.14);
+  --theme-button-secondary-text: rgba(255, 255, 255, 0.86);
+  --theme-input-bg: rgba(255, 255, 255, 0.08);
+  --theme-input-placeholder: rgba(255, 255, 255, 0.45);
+  --theme-shadow: 0 24px 55px rgba(7, 15, 26, 0.22);
+  --theme-accent: rgba(255, 255, 255, 1);
+}
+
+:root[data-theme='coastal-dawn'] {
+  --theme-page-bg: linear-gradient(170deg, #dfeef7 0%, #c7dcec 33%, #9ebcd0 66%, #6d8ea8 100%);
+  --theme-page-fade-top: radial-gradient(120% 80% at 72% 0%, rgba(255, 244, 233, 0.75) 0%, transparent 52%);
+  --theme-page-fade-bottom: radial-gradient(90% 70% at 10% 100%, rgba(154, 190, 215, 0.55) 0%, transparent 60%);
+  --theme-sidebar-bg: rgba(244, 248, 251, 0.54);
+  --theme-surface: rgba(255, 255, 255, 0.42);
+  --theme-surface-strong: rgba(255, 255, 255, 0.58);
+  --theme-surface-hover: rgba(255, 255, 255, 0.66);
+  --theme-border-subtle: rgba(255, 255, 255, 0.5);
+  --theme-border-strong: rgba(255, 255, 255, 0.72);
+  --theme-text-primary: rgba(15, 23, 42, 0.95);
+  --theme-text-secondary: rgba(30, 41, 59, 0.82);
+  --theme-text-muted: rgba(51, 65, 85, 0.7);
+  --theme-text-faint: rgba(71, 85, 105, 0.55);
+  --theme-button-primary-bg: rgba(255, 245, 234, 0.96);
+  --theme-button-primary-hover: rgba(255, 250, 244, 1);
+  --theme-button-primary-text: #1f2937;
+  --theme-button-secondary-bg: rgba(255, 255, 255, 0.5);
+  --theme-button-secondary-hover: rgba(255, 255, 255, 0.72);
+  --theme-button-secondary-text: rgba(15, 23, 42, 0.88);
+  --theme-input-bg: rgba(255, 255, 255, 0.52);
+  --theme-input-placeholder: rgba(71, 85, 105, 0.55);
+  --theme-shadow: 0 24px 60px rgba(50, 70, 92, 0.16);
+  --theme-accent: rgba(255, 187, 132, 1);
+}
+
+:root[data-theme='sunny-minimal'] {
+  --theme-page-bg: linear-gradient(170deg, #f8fbff 0%, #edf4fb 34%, #dfeaf4 68%, #cad9e8 100%);
+  --theme-page-fade-top: radial-gradient(120% 80% at 72% 0%, rgba(255, 255, 255, 0.92) 0%, transparent 52%);
+  --theme-page-fade-bottom: radial-gradient(90% 70% at 10% 100%, rgba(207, 221, 235, 0.7) 0%, transparent 62%);
+  --theme-font-body: "Avenir Next", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --theme-font-display: "Avenir Next", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --theme-sidebar-bg: rgba(255, 255, 255, 0.72);
+  --theme-surface: rgba(255, 255, 255, 0.72);
+  --theme-surface-strong: rgba(255, 255, 255, 0.88);
+  --theme-surface-hover: rgba(255, 255, 255, 0.96);
+  --theme-border-subtle: rgba(148, 163, 184, 0.18);
+  --theme-border-strong: rgba(148, 163, 184, 0.3);
+  --theme-text-primary: rgba(15, 23, 42, 0.96);
+  --theme-text-secondary: rgba(51, 65, 85, 0.82);
+  --theme-text-muted: rgba(71, 85, 105, 0.68);
+  --theme-text-faint: rgba(100, 116, 139, 0.56);
+  --theme-card-radius: 1.15rem;
+  --theme-card-padding-x: 1.15rem;
+  --theme-card-padding-y: 1.05rem;
+  --theme-card-gap: 1rem;
+  --theme-layout-gap: 1rem;
+  --theme-main-padding: 2rem;
+  --theme-button-primary-bg: rgba(248, 250, 252, 0.96);
+  --theme-button-primary-hover: rgba(255, 255, 255, 1);
+  --theme-button-primary-text: #0f172a;
+  --theme-button-secondary-bg: rgba(255, 255, 255, 0.82);
+  --theme-button-secondary-hover: rgba(255, 255, 255, 1);
+  --theme-button-secondary-text: rgba(15, 23, 42, 0.88);
+  --theme-input-bg: rgba(255, 255, 255, 0.9);
+  --theme-input-placeholder: rgba(100, 116, 139, 0.56);
+  --theme-shadow: 0 18px 40px rgba(100, 116, 139, 0.14);
+  --theme-accent: rgba(245, 158, 11, 1);
+}
+
+:root[data-theme='monsoon-archive'] {
+  --theme-page-bg: linear-gradient(170deg, #e4e7eb 0%, #c9d0d6 34%, #aeb8c1 68%, #8695a2 100%);
+  --theme-page-fade-top: radial-gradient(120% 82% at 72% 0%, rgba(255, 255, 255, 0.78) 0%, transparent 54%);
+  --theme-page-fade-bottom: radial-gradient(90% 72% at 12% 100%, rgba(87, 102, 118, 0.34) 0%, transparent 62%);
+  --theme-font-body: "Source Sans 3", "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-font-display: Georgia, "Times New Roman", serif;
+  --theme-sidebar-bg: rgba(245, 243, 238, 0.74);
+  --theme-surface: rgba(249, 247, 243, 0.88);
+  --theme-surface-strong: rgba(255, 253, 249, 0.96);
+  --theme-surface-hover: rgba(255, 255, 255, 0.98);
+  --theme-border-subtle: rgba(93, 108, 122, 0.16);
+  --theme-border-strong: rgba(93, 108, 122, 0.28);
+  --theme-text-primary: rgba(29, 37, 46, 0.96);
+  --theme-text-secondary: rgba(48, 58, 69, 0.84);
+  --theme-text-muted: rgba(72, 84, 96, 0.72);
+  --theme-text-faint: rgba(93, 108, 122, 0.58);
+  --theme-card-radius: 0.95rem;
+  --theme-card-padding-x: 1rem;
+  --theme-card-padding-y: 0.95rem;
+  --theme-card-gap: 0.8rem;
+  --theme-layout-gap: 0.7rem;
+  --theme-main-padding: 1.5rem;
+  --theme-button-primary-bg: rgba(66, 78, 91, 0.94);
+  --theme-button-primary-hover: rgba(47, 58, 69, 1);
+  --theme-button-primary-text: #f8fafc;
+  --theme-button-secondary-bg: rgba(255, 255, 255, 0.64);
+  --theme-button-secondary-hover: rgba(255, 255, 255, 0.88);
+  --theme-button-secondary-text: rgba(29, 37, 46, 0.9);
+  --theme-input-bg: rgba(255, 255, 255, 0.74);
+  --theme-input-placeholder: rgba(93, 108, 122, 0.58);
+  --theme-shadow: 0 18px 36px rgba(59, 71, 82, 0.16);
+  --theme-accent: rgba(90, 109, 126, 1);
+}
+
+:root[data-theme='midnight-radar'] {
+  --theme-page-bg: linear-gradient(170deg, #030712 0%, #07101d 34%, #0b1b2d 68%, #03070f 100%);
+  --theme-page-fade-top: radial-gradient(120% 80% at 72% 0%, rgba(50, 229, 255, 0.12) 0%, transparent 52%);
+  --theme-page-fade-bottom: radial-gradient(90% 70% at 8% 100%, rgba(34, 211, 238, 0.18) 0%, transparent 62%);
+  --theme-font-body: "IBM Plex Sans", "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-font-display: "IBM Plex Sans Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+  --theme-sidebar-bg: rgba(4, 10, 20, 0.62);
+  --theme-surface: rgba(7, 14, 28, 0.82);
+  --theme-surface-strong: rgba(11, 22, 41, 0.9);
+  --theme-surface-hover: rgba(14, 29, 52, 0.92);
+  --theme-border-subtle: rgba(94, 234, 212, 0.14);
+  --theme-border-strong: rgba(94, 234, 212, 0.3);
+  --theme-text-primary: rgba(245, 250, 255, 0.98);
+  --theme-text-secondary: rgba(195, 224, 255, 0.82);
+  --theme-text-muted: rgba(148, 197, 253, 0.66);
+  --theme-text-faint: rgba(125, 167, 220, 0.5);
+  --theme-card-radius: 0.85rem;
+  --theme-card-padding-x: 0.78rem;
+  --theme-card-padding-y: 0.72rem;
+  --theme-card-gap: 0.55rem;
+  --theme-layout-gap: 0.4rem;
+  --theme-main-padding: 0.85rem;
+  --theme-button-primary-bg: rgba(34, 211, 238, 0.92);
+  --theme-button-primary-hover: rgba(103, 232, 249, 1);
+  --theme-button-primary-text: #020617;
+  --theme-button-secondary-bg: rgba(7, 14, 28, 0.9);
+  --theme-button-secondary-hover: rgba(14, 29, 52, 0.96);
+  --theme-button-secondary-text: rgba(233, 243, 255, 0.9);
+  --theme-input-bg: rgba(4, 10, 20, 0.88);
+  --theme-input-placeholder: rgba(125, 167, 220, 0.62);
+  --theme-shadow: 0 22px 50px rgba(2, 10, 22, 0.46);
+  --theme-accent: rgba(103, 232, 249, 1);
+}
+
+:root[data-theme='tropical-storm'] {
+  --theme-page-bg: linear-gradient(170deg, #07131c 0%, #0b2230 32%, #103347 68%, #061018 100%);
+  --theme-page-fade-top: radial-gradient(120% 80% at 70% 0%, rgba(70, 215, 232, 0.2) 0%, transparent 54%);
+  --theme-page-fade-bottom: radial-gradient(90% 70% at 8% 100%, rgba(0, 170, 189, 0.26) 0%, transparent 62%);
+  --theme-font-body: "Arial Narrow", "Avenir Next Condensed", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --theme-font-display: "Avenir Next Condensed", "Arial Narrow", "Franklin Gothic Medium", "Segoe UI", sans-serif;
+  --theme-sidebar-bg: rgba(5, 13, 18, 0.56);
+  --theme-surface: rgba(8, 20, 28, 0.72);
+  --theme-surface-strong: rgba(12, 32, 42, 0.84);
+  --theme-surface-hover: rgba(18, 45, 58, 0.84);
+  --theme-border-subtle: rgba(86, 214, 231, 0.16);
+  --theme-border-strong: rgba(86, 214, 231, 0.32);
+  --theme-text-primary: rgba(243, 250, 252, 0.98);
+  --theme-text-secondary: rgba(207, 232, 238, 0.84);
+  --theme-text-muted: rgba(151, 203, 214, 0.7);
+  --theme-text-faint: rgba(126, 188, 203, 0.54);
+  --theme-card-radius: 0.9rem;
+  --theme-card-padding-x: 0.85rem;
+  --theme-card-padding-y: 0.8rem;
+  --theme-card-gap: 0.65rem;
+  --theme-layout-gap: 0.5rem;
+  --theme-main-padding: 1rem;
+  --theme-button-primary-bg: rgba(69, 226, 241, 0.92);
+  --theme-button-primary-hover: rgba(123, 236, 246, 1);
+  --theme-button-primary-text: #051219;
+  --theme-button-secondary-bg: rgba(12, 32, 42, 0.84);
+  --theme-button-secondary-hover: rgba(19, 46, 60, 0.92);
+  --theme-button-secondary-text: rgba(238, 252, 255, 0.9);
+  --theme-input-bg: rgba(7, 19, 25, 0.78);
+  --theme-input-placeholder: rgba(145, 196, 207, 0.6);
+  --theme-shadow: 0 24px 60px rgba(2, 14, 20, 0.42);
+  --theme-accent: rgba(86, 214, 231, 1);
+}
+
+:root[data-theme='midnight'] {
+  --theme-page-bg: linear-gradient(170deg, #09111f 0%, #0b1730 34%, #11254a 68%, #07111d 100%);
+  --theme-page-fade-top: radial-gradient(120% 80% at 70% 0%, rgba(90, 170, 255, 0.18) 0%, transparent 54%);
+  --theme-page-fade-bottom: radial-gradient(90% 70% at 10% 100%, rgba(36, 96, 173, 0.4) 0%, transparent 60%);
+  --theme-sidebar-bg: rgba(4, 8, 18, 0.42);
+  --theme-surface: rgba(11, 18, 31, 0.58);
+  --theme-surface-strong: rgba(18, 28, 47, 0.72);
+  --theme-surface-hover: rgba(28, 40, 65, 0.72);
+  --theme-border-subtle: rgba(140, 170, 220, 0.18);
+  --theme-border-strong: rgba(140, 170, 220, 0.3);
+  --theme-text-primary: rgba(248, 251, 255, 0.98);
+  --theme-text-secondary: rgba(220, 230, 245, 0.82);
+  --theme-text-muted: rgba(196, 210, 233, 0.62);
+  --theme-text-faint: rgba(196, 210, 233, 0.44);
+  --theme-button-primary-bg: rgba(125, 190, 255, 0.92);
+  --theme-button-primary-hover: rgba(153, 207, 255, 1);
+  --theme-button-primary-text: #04111f;
+  --theme-button-secondary-bg: rgba(18, 28, 47, 0.74);
+  --theme-button-secondary-hover: rgba(30, 43, 68, 0.82);
+  --theme-button-secondary-text: rgba(237, 243, 255, 0.88);
+  --theme-input-bg: rgba(11, 18, 31, 0.68);
+  --theme-input-placeholder: rgba(200, 213, 237, 0.48);
+  --theme-shadow: 0 24px 60px rgba(2, 8, 18, 0.34);
+  --theme-accent: rgba(153, 207, 255, 1);
+}
+
+:root[data-theme='aurora'] {
+  --theme-page-bg: linear-gradient(170deg, #082019 0%, #0d2a24 34%, #143b37 68%, #091511 100%);
+  --theme-page-fade-top: radial-gradient(120% 80% at 70% 0%, rgba(118, 231, 190, 0.16) 0%, transparent 54%);
+  --theme-page-fade-bottom: radial-gradient(90% 70% at 10% 100%, rgba(28, 176, 149, 0.34) 0%, transparent 60%);
+  --theme-sidebar-bg: rgba(4, 18, 14, 0.38);
+  --theme-surface: rgba(8, 26, 22, 0.58);
+  --theme-surface-strong: rgba(16, 39, 34, 0.72);
+  --theme-surface-hover: rgba(24, 51, 44, 0.74);
+  --theme-border-subtle: rgba(130, 223, 201, 0.18);
+  --theme-border-strong: rgba(130, 223, 201, 0.3);
+  --theme-text-primary: rgba(247, 255, 252, 0.98);
+  --theme-text-secondary: rgba(218, 245, 237, 0.82);
+  --theme-text-muted: rgba(186, 226, 216, 0.64);
+  --theme-text-faint: rgba(186, 226, 216, 0.45);
+  --theme-button-primary-bg: rgba(118, 231, 190, 0.92);
+  --theme-button-primary-hover: rgba(145, 239, 202, 1);
+  --theme-button-primary-text: #062017;
+  --theme-button-secondary-bg: rgba(16, 39, 34, 0.74);
+  --theme-button-secondary-hover: rgba(26, 54, 47, 0.82);
+  --theme-button-secondary-text: rgba(236, 255, 247, 0.88);
+  --theme-input-bg: rgba(8, 26, 22, 0.68);
+  --theme-input-placeholder: rgba(195, 232, 222, 0.5);
+  --theme-shadow: 0 24px 60px rgba(2, 15, 12, 0.34);
+  --theme-accent: rgba(145, 239, 202, 1);
+}
+
 html,
 body,
 #root {
@@ -10,10 +258,8 @@ body,
 
 body {
   @apply text-white antialiased;
-  background:
-    radial-gradient(120% 80% at 70% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 55%),
-    radial-gradient(90% 70% at 10% 100%, rgba(80, 110, 150, 0.55) 0%, transparent 60%),
-    linear-gradient(170deg, #6f8aa8 0%, #5a7591 35%, #4a627c 65%, #3c5066 100%);
+  font-family: var(--theme-font-body);
+  background: var(--theme-page-fade-top), var(--theme-page-fade-bottom), var(--theme-page-bg);
   background-attachment: fixed;
   background-repeat: no-repeat;
 }
@@ -26,6 +272,135 @@ input {
 button:focus-visible,
 input:focus-visible {
   @apply outline-none ring-2 ring-white/40 ring-offset-0;
+}
+
+.theme-shell {
+  border: 1px solid var(--theme-border-subtle);
+  background: var(--theme-surface);
+  color: var(--theme-text-primary);
+  box-shadow: var(--theme-shadow);
+  backdrop-filter: blur(24px);
+  border-radius: var(--theme-card-radius);
+}
+
+.theme-shell-strong {
+  background: var(--theme-surface-strong);
+}
+
+.theme-shell-hover {
+  background: var(--theme-surface-hover);
+}
+
+.theme-border {
+  border-color: var(--theme-border-subtle);
+}
+
+.theme-border-strong {
+  border-color: var(--theme-border-strong);
+}
+
+.theme-text-primary {
+  color: var(--theme-text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--theme-text-secondary);
+}
+
+.theme-text-muted {
+  color: var(--theme-text-muted);
+}
+
+.theme-text-faint {
+  color: var(--theme-text-faint);
+}
+
+.theme-input {
+  border: 1px solid var(--theme-border-subtle);
+  background: var(--theme-input-bg);
+  color: var(--theme-text-primary);
+}
+
+.theme-input::placeholder {
+  color: var(--theme-input-placeholder);
+}
+
+.theme-button-primary {
+  background: var(--theme-button-primary-bg);
+  color: var(--theme-button-primary-text);
+}
+
+.theme-button-primary:hover {
+  background: var(--theme-button-primary-hover);
+}
+
+.theme-button-secondary {
+  background: var(--theme-button-secondary-bg);
+  color: var(--theme-button-secondary-text);
+}
+
+.theme-button-secondary:hover {
+  background: var(--theme-button-secondary-hover);
+}
+
+.theme-display {
+  font-family: var(--theme-font-display);
+  letter-spacing: -0.04em;
+}
+
+.theme-numeral {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+:root[data-theme='tropical-storm'] .theme-shell {
+  backdrop-filter: blur(18px) saturate(120%);
+}
+
+:root[data-theme='tropical-storm'] .theme-layout {
+  gap: var(--theme-layout-gap);
+}
+
+:root[data-theme='tropical-storm'] .theme-main {
+  padding: var(--theme-main-padding);
+}
+
+:root[data-theme='tropical-storm'] .theme-card-spacing {
+  gap: var(--theme-card-gap);
+}
+
+:root[data-theme='tropical-storm'] .theme-card-pad {
+  padding: var(--theme-card-padding-y) var(--theme-card-padding-x) !important;
+}
+
+:root[data-theme='tropical-storm'] .theme-card-pad-y {
+  padding-top: var(--theme-card-padding-y) !important;
+  padding-bottom: var(--theme-card-padding-y) !important;
+}
+
+:root[data-theme='tropical-storm'] .theme-card-pad-x {
+  padding-left: var(--theme-card-padding-x) !important;
+  padding-right: var(--theme-card-padding-x) !important;
+}
+
+:root[data-theme='monsoon-archive'] .theme-shell {
+  backdrop-filter: blur(18px) saturate(108%);
+}
+
+:root[data-theme='monsoon-archive'] .theme-display {
+  letter-spacing: -0.01em;
+}
+
+:root[data-theme='monsoon-archive'] .theme-button-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+:root[data-theme='monsoon-archive'] .theme-button-secondary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+:root[data-theme='monsoon-archive'] .theme-input {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 ::-webkit-scrollbar {

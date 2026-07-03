@@ -48,6 +48,8 @@ describe('locations API', () => {
   });
 
   afterAll(async () => {
+    const { closeStore } = await import('../db.js');
+    closeStore();
     await rm(tempDir, { recursive: true, force: true });
   });
 
